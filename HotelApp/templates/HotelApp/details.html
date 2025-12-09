@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> </title>
+    </head>
+    <body>
+        <h1> Room details</h1>
+        <p> The room number : {{droom.number}} </p>
+         <p> The room Type : {{droom.type}} </p>
+          <p> The price : {{droom.price}} </p>
+    
+
+          <h2> the reservations for this room </h2>
+          <ul>
+            {% for r in res %}
+            <li>  {{ r.name }} — {{ r.checkin }} to {{ r.checkout }}</li>
+            {% empty %}
+                <li> no reservations found for this room</li>
+                {% endfor %}
+          </ul>
+
+           <br>
+<a href="{% url 'rooms' %}">Back to rooms</a>
+
+
+
+
+
+
+        
+    </body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> reservation </title>
+    </head>
+    <body>
+          <h1> List of all the reservations</h1>
+        <ul>
+            {% for v in reservations %}
+            <li> Coustmer name : {{ v.name }} Rooom number : {{v.room.number}} 
+                chck-in : {{v.checkin}} => check-out {{v.checkout}}
+            </li>
+               
+                {% empty %}
+                <li> no reservations found </li>
+                {% endfor %}
+        </ul>
+        <h2> Add new reservation </h2>
+        <form method = "POST">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit">Add a reservation </button>
+            
+
+
+        </form>
+        <br>
+        <a href="{% url 'rooms' %}"> To rooms page</a>
+        
+
+
+
+
+
+
+        
+    </body>
+</html>

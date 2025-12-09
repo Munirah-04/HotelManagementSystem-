@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Rooms </title>
+    </head>
+    <body>
+        <h1> List of all the rooms</h1>
+        <ul>
+            {% for r in rooms %}
+            <li> <a href="{% url 'details' r.id %}"> 
+                the numbet of the room :{{ r.number }} type:  {{ r.type }} the price {{ r.price }} </a></li>
+                {% empty %}
+                <li> no rooms found </li>
+                {% endfor %}
+        </ul>
+        <h2> Add new room </h2>
+        <form method = "POST">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit">Add a room </button>
+            
+
+
+        </form>
+        <br>
+        <a href="{% url 'reservations' %}"> To reservations page</a>
+        
+
+    </body>
+</html>
